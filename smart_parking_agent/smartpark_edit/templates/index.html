@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Agent | Search Lab & Search Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h5.2a2 2 0 0 1 1.9 1.5L17 13" />
+            <path d="M4 13h14v4.5a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5V17H8v.5A1.5 1.5 0 0 1 6.5 19h-1A1.5 1.5 0 0 1 4 17.5V13z" />
+            <circle cx="7" cy="15" r="1" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="15" r="1" fill="currentColor" stroke="none" />
+            <path d="M19.5 3.5a2.5 2.5 0 0 1 2.5 2.5c0 2.1-2.5 4.5-2.5 4.5S17 8.1 17 6a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" stroke="none" />
+            <circle cx="19.5" cy="6" r="0.85" fill="#2563eb" stroke="none" />
+          </svg>
+        </span>
+        <span><strong>SMART PARKING</strong><small>AI SEARCH VISUALIZER</small></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span>  BEYOND THE SHORTEST PATH <span></div>
+      <div class="topbar-actions">
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="intro-row">
+        <div>
+          <div class="eyebrow">SMART PARKING NAVIGATOR</div>
+          <h1>Find Your <span>Best Parking Spot.</span></h1>
+          <p class="subtitle">Navigate through the parking area, discover available spots, and visualize how BFS, DFS, A*, and IDA* explore different routes to reach your destination.</p></p>
+        </div>
+        <div class="intro-stats">
+          <div><span class="stat-label">GRID</span><strong id="grid-stat">10 × 14</strong></div>
+          <div><span class="stat-label">ALGORITHMS</span><strong>04</strong></div>
+          <div><span class="stat-label">STATUS</span><strong class="status-ready">● READY</strong></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="main-column">
+          <section class="panel environment-panel">
+            <div class="panel-heading">
+              <div><div class="section-kicker">01 / ENVIRONMENT</div><h2>Parking environment</h2></div>
+              <div class="heading-actions"><button class="outline-button randomize-btn" id="randomize-btn" type="button"><svg class="randomize-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>Randomize</span></button></div>
+            </div>
+            <div class="toolbar-wrap">
+              <div class="edit-toolbar" id="edit-toolbar">
+                <button class="mode-btn" data-mode="start" type="button">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+                  <span>Start</span>
+                </button>
+                <button class="mode-btn" data-mode="goal" type="button">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1 1v1h12.2a1 1 0 0 1 .84 1.54L16.8 10l2.24 3.46A1 1 0 0 1 18.2 15H7v6a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z"/></svg>
+                  <span>Goal</span>
+                </button>
+                <button class="mode-btn" data-mode="rough" id="rough-mode-btn" type="button">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 19 9.5 8.5l4.2 6.8L16.5 11 21 19H3z"/></svg>
+                  <span>Rough (Cost <span id="rough-cost-label">5</span>)</span>
+                </button>
+                <div class="cost-stepper">
+                  <span class="cost-label">Cost:</span>
+                  <button type="button" class="step-btn" id="cost-dec-btn" aria-label="Decrease cost">−</button>
+                  <input id="rough-cost-input" type="number" min="1" step="1" value="5" inputmode="numeric" />
+                  <button type="button" class="step-btn" id="cost-inc-btn" aria-label="Increase cost">+</button>
+                </div>
+                <button class="mode-btn" data-mode="obstacle" type="button">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="19" width="18" height="2.6" rx="1.3" fill="currentColor"/><path d="M8.6 19L10.9 4.2A1.3 1.3 0 0 1 12.2 3.2h-.4a1.3 1.3 0 0 1 1.3 1L15.4 19H8.6z" fill="#f97316"/><path d="M9.7 12h4.6l.5 2.4H9.2L9.7 12z" fill="#fff7ed"/><path d="M10.4 7.6h3.2l.4 2H10l.4-2z" fill="#fff7ed"/></svg>
+                  <span>Obstacle</span>
+                </button>
+                <button class="mode-btn" data-mode="erase" type="button">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 4.5 21 9.3 11.4 19H6.6L3 15.4 12.6 5.8a2.5 2.5 0 0 1 3.6-1.3z"/><path d="M9.5 12.5 14 17"/></svg>
+                  <span>Erase</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid-wrap">
+              <div class="parking-lot-scene">
+                <svg class="lot-road-border" aria-hidden="true">
+                  <rect x="1.5" y="1.5" width="calc(100% - 3px)" height="calc(100% - 3px)" rx="18" ry="18"
+                        fill="none" stroke="rgba(241, 245, 249, 0.65)" stroke-width="3.2"
+                        stroke-dasharray="42 24" stroke-linecap="round" />
+                </svg>
+
+                <div class="lot-road-arrow lot-arrow-top" aria-hidden="true"><svg viewBox="0 0 60 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h48"/><path d="M42 6l10 8-10 8"/></svg></div>
+                <div class="lot-road-arrow lot-arrow-bottom" aria-hidden="true"><svg viewBox="0 0 60 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 14H8"/><path d="M18 6l-10 8 10 8"/></svg></div>
+                <div class="lot-road-arrow lot-arrow-left" aria-hidden="true"><svg viewBox="0 0 28 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 56V8"/><path d="M6 18l8-10 8 10"/></svg></div>
+                <div class="lot-road-arrow lot-arrow-right" aria-hidden="true"><svg viewBox="0 0 28 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v48"/><path d="M6 42l8 10 8-10"/></svg></div>
+
+                <div class="parking-lot-curb">
+                  <div id="parking-grid" class="parking-grid"></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid-footer">
+              <div class="legend">
+                <span class="legend-item legend-start"><svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg> Start</span>
+                <span class="legend-item legend-goal"><svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1 1v1h12.2a1 1 0 0 1 .84 1.54L16.8 10l2.24 3.46A1 1 0 0 1 18.2 15H7v6a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z"/></svg> Goal</span>
+                <span class="legend-item legend-rough"><svg class="tool-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 19 9.5 8.5l4.2 6.8L16.5 11 21 19H3z"/></svg> Rough (Cost <strong id="rough-cost-legend">5</strong>)</span>
+                <span class="legend-item legend-obstacle"><svg class="tool-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="19" width="18" height="2.6" rx="1.3" fill="currentColor"/><path d="M8.6 19L10.9 4.2A1.3 1.3 0 0 1 12.2 3.2h-.4a1.3 1.3 0 0 1 1.3 1L15.4 19H8.6z" fill="#f97316"/><path d="M9.7 12h4.6l.5 2.4H9.2L9.7 12z" fill="#fff7ed"/><path d="M10.4 7.6h3.2l.4 2H10l.4-2z" fill="#fff7ed"/></svg> Obstacle (Blocked)</span>
+              </div>
+              <div class="grid-meta"><span id="cell-count">192 CELLS</span></div>
+            </div>
+          </section>
+
+          <section class="panel results-panel">
+            <div class="panel-heading"><div><div class="section-kicker">02 / EXECUTION OUTPUT</div><h2>Search results <span id="result-algorithm">—</span></h2></div><span id="result-status">AWAITING RUN</span></div>
+            <div class="metrics-grid">
+              <div class="metric-card"><span>PATH STATUS</span><strong id="metric-status">—</strong><small>Outcome</small></div>
+              <div class="metric-card"><span>SOLUTION COST</span><strong id="metric-cost">—</strong><small>Total weighted cost</small></div>
+              <div class="metric-card"><span>PATH LENGTH</span><strong id="metric-length">—</strong><small>Number of steps</small></div>
+              <div class="metric-card"><span>EXPANDED NODES</span><strong id="metric-expanded">—</strong><small>Nodes processed</small></div>
+              <div class="metric-card"><span>EXECUTION TIME</span><strong id="metric-time">—</strong><small>Milliseconds</small></div>
+              <div class="metric-card"><span>MEMORY USAGE</span><strong id="metric-frontier">—</strong><small>Peak stored nodes</small></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel side-panel">
+            <div class="section-kicker">Coordinates</div><h2>Problem setup</h2>
+            <div class="position-list">
+              <div><span class="setup-badge setup-badge-s" aria-hidden="true">S</span><span><small>START</small><strong id="start-position">(1, 1)</strong></span></div>
+              <div><span class="setup-badge setup-badge-p" aria-hidden="true">P</span><span><small>DESTINATION</small><strong id="goal-position">(10, 14)</strong></span></div>
+            </div>
+            <div class="environment-actions">
+              <button class="outline-button" id="clear-search-btn">Clear search</button>
+              <button class="outline-button" id="reset-btn">Reset</button>
+            </div>
+          </section>
+
+          <section class="panel side-panel">
+            <div class="section-kicker">SEARCH STRATEGY</div><h2>Algorithm Control</h2>
+            <select id="algorithm-select">
+              <option value="bfs">Breadth-First Search (BFS)</option>
+              <option value="dfs">Depth-First Search (DFS)</option>
+              <option value="astar">A* Search</option>
+              <option value="idastar">IDA* Search</option>
+            </select>
+            <div class="control-divider"></div>
+            <div class="primary-actions">
+              <button class="run-button" id="run-btn">▶ Run</button>
+              <button class="run-all-button" id="run-all-btn">Compare All ↗</button>
+            </div>
+            <button class="tree-toggle-button" id="tree-toggle-btn" type="button">
+              <span class="tree-btn-left">
+                <svg class="tree-mini-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                  <line x1="18" y1="7" x2="8" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="18" y1="7" x2="28" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="18" cy="6" r="4.5" fill="currentColor"/>
+                  <circle cx="8" cy="22" r="4" fill="#131e3a" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="28" cy="22" r="4" fill="#131e3a" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>View Search Tree</span>
+              </span>
+              <span>↗</span>
+            </button>
+            <div class="control-divider"></div>
+            <div class="setting-row"><label for="animation-toggle">Animation</label><input id="animation-toggle" type="checkbox" checked></div>
+            <div class="speed-row"><div><label for="speed-slider">Speed</label><strong id="speed-value">50%</strong></div><input id="speed-slider" type="range" min="1" max="100" value="50"></div>
+          </section>
+          <section class="optimal-banner optimal-banner--sidebar" id="optimal-banner" hidden aria-label="Optimal spot found">
+            <div class="optimal-banner-left">
+              <div class="optimal-flag" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 3v18"/>
+                  <path d="M5 4h5v4H5z" fill="currentColor"/>
+                  <path d="M10 4h5v4h-5z"/>
+                  <path d="M15 4h4v4h-4z" fill="currentColor"/>
+                  <path d="M5 8h5v4H5z"/>
+                  <path d="M10 8h5v4h-5z" fill="currentColor"/>
+                  <path d="M15 8h4v4h-4z"/>
+                </svg>
+              </div>
+              <div class="optimal-banner-main">
+                <div class="optimal-title-row">
+                  <span class="optimal-check" aria-hidden="true">✓</span>
+                  <h3 id="optimal-banner-title">Optimal Path Found!</h3>
+                </div>
+                <div class="optimal-meta">
+                  <span>Total Cost: <strong id="optimal-cost">—</strong></span>
+                  <span class="optimal-sep">|</span>
+                  <span>Path Length: <strong id="optimal-length">—</strong></span>
+                </div>
+                <button type="button" class="optimal-view-btn" id="optimal-view-path-btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
+                  <span>View Path</span>
+                </button>
+              </div>
+            </div>
+            <div class="optimal-banner-art" aria-hidden="true">
+              <img src="{{ url_for('static', filename='img/optimal_car.png') }}" alt="Optimal parking car" class="optimal-car-img">
+            </div>
+
+          </section>
+        </aside>
+      </section>
+
+
+
+      <section class="panel comparison-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">03 / PERFORMANCE ANALYSIS</div><h2>Algorithm comparison</h2></div>
+          <button id="compare-btn" class="compare-button">Run comparison ↗</button>
+        </div>
+        <table class="comparison-table">
+          <thead><tr><th>METRIC</th><th>BFS</th><th>DFS</th><th>A*</th><th>IDA*</th></tr></thead>
+          <tbody id="comparison-body"><tr><td colspan="5">No comparison yet. Click <strong>Compare All</strong> to begin.</td></tr></tbody>
+        </table>
+        <div class="analysis-block">
+          <div style="font-size:1.3rem;">✳</div>
+          <div id="analysis-content">
+            <div class="section-kicker">AI RECOMMENDATION & VERDICT</div>
+            <h3>Which algorithm should we use and why?</h3>
+            <p id="analysis-text" style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">
+              Click <strong>Run comparison</strong> to evaluate all four algorithms on the current environment and get a data-backed recommendation on the best method to use.
+            </p>
+          </div>
+        </div>
+      </section>
+
+          <section class="panel tree-panel" id="tree-panel" aria-label="Search tree visualization">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">04 / DECISION HIERARCHY</div>
+                <h2>Search tree <span id="tree-node-count" style="font-size:0.85rem; color:var(--muted); font-weight:normal;"></span></h2>
+              </div>
+              <div class="tree-controls">
+                <button class="outline-button tree-action-btn" id="tree-replay-btn" type="button" title="Replay tree animation">↻ Replay</button>
+                <label class="tree-speed-control" for="tree-speed-slider">
+                  <span>Speed</span>
+                  <input id="tree-speed-slider" type="range" min="1" max="100" value="50" />
+                  <strong id="tree-speed-value">50%</strong>
+                </label>
+                <button class="outline-button" id="zoom-out-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;" title="Zoom Out">−</button>
+                <span id="zoom-label" style="font-size:0.75rem; color:var(--muted); min-width:34px; text-align:center;">85%</span>
+                <button class="outline-button" id="zoom-in-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;" title="Zoom In">+</button>
+                <button class="outline-button tree-close-btn" id="tree-close-btn" title="Close tree">✕</button>
+              </div>
+            </div>
+            <div class="legend" style="margin-bottom: 0.5rem;">
+              <span><i style="color:var(--start)">●</i> Root</span>
+              <span><i style="color:var(--goal)">●</i> Goal</span>
+              <span><i style="color:var(--path)">●</i> Path</span>
+              <span><i style="color:var(--accent)">●</i> Expanded</span>
+            </div>
+            <div class="tree-viewport" id="tree-viewport">
+              <div class="tree-empty">Run an algorithm to generate and visualize its Search Tree.</div>
+            </div>
+          </section>
+    </main>
+
+    <div id="path-modal" class="path-modal-backdrop" hidden aria-hidden="true">
+      <section class="panel path-modal" role="dialog" aria-modal="true" aria-labelledby="path-modal-title">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">05 / FINAL SOLUTION PATH</div>
+            <h2 id="path-modal-title">Optimal Path Details</h2>
+          </div>
+          <div class="path-modal-actions">
+            <button class="outline-button" id="copy-path-btn" type="button">Copy Path</button>
+            <button class="outline-button tree-close-btn" id="path-modal-close-btn" type="button" title="Close">✕</button>
+          </div>
+        </div>
+        <div class="path-modal-stats">
+          <div><span>ALGORITHM</span><strong id="path-modal-algo">—</strong></div>
+          <div><span>TOTAL COST</span><strong id="path-modal-cost">—</strong></div>
+          <div><span>PATH LENGTH</span><strong id="path-modal-length">—</strong></div>
+        </div>
+        <div class="path-modal-body">
+          <div id="path-sequence" class="path-sequence">No path generated yet.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
