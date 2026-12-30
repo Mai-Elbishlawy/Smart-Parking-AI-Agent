@@ -1,79 +1,110 @@
-# Smart Parking AI Agent
+# Smart Parking AI Agent 🚗
 
-## Overview
-Smart Parking AI Agent is an interactive parking pathfinding system that uses AI search algorithms to find and compare parking paths in a grid-based environment. Users can define starting and goal positions, add obstacles, and assign different movement costs to simulate real-world parking conditions.
+An interactive AI-powered parking pathfinding system that applies different search algorithms to find and compare optimal paths in a grid-based parking environment.
 
-## Application Preview 
+The system allows users to customize the parking grid, define starting and destination positions, add obstacles, and assign different movement costs to simulate real-world parking conditions.
 
-### Main Interface
+---
+
+## 📌 Application Preview
+
+### 1. Main Interface
 ![Main Interface](images/main-interface.jpeg)
 
-### Path Visualization
+### 2. Path Visualization
 ![Path Visualization](images/path-visualization.jpeg)
 
-### Algorithm Comparison
+### 3. Algorithm Comparison
 ![Algorithm Comparison](images/algorithm-comparison.jpeg)
 
-### Search Tree
-![Algorithm Comparison](images/search-tree.jpeg)
+### 4. Search Tree Visualization
+![Search Tree](images/search-tree.jpeg)
 
-### Algorithm Path
-![Algorithm Comparison](images/algorithm-path.jpeg)
+### 5. Algorithm Path
+![Algorithm Path](images/algorithm-path.jpeg)
 
+---
 
-## Features
-- Interactive grid-based parking environment.
-- Support for obstacles and weighted paths.
-- Implementation of multiple AI search algorithms.
-- Visualization of search paths.
-- Comparison of different search algorithms.
-- Display of path cost and search results.
-- Interactive controls for editing the parking grid.
+## ✨ Key Features
 
-## Search Algorithms
-The project implements four AI search algorithms:
+- **Interactive Grid Environment:** Create and customize a parking environment using a grid-based interface.
+- **Obstacle Management:** Add obstacles to represent blocked parking areas and restricted paths.
+- **Weighted Movement Costs:** Assign different costs to grid cells to simulate varying movement conditions.
+- **Multiple Search Algorithms:** Run and compare four AI search strategies.
+- **Path Visualization:** Display the paths explored and selected by each algorithm.
+- **Search Tree Visualization:** Explore the search process through a visual representation of the search tree.
+- **Performance Comparison:** Compare algorithm results based on path cost, search efficiency, and memory usage.
 
-- **BFS (Breadth-First Search):** Explores nodes level by level.
-- **DFS (Depth-First Search):** Explores one path deeply before backtracking.
-- **A* Search:** Uses path cost and a heuristic to find an efficient path.
-- **IDA* (Iterative Deepening A*):** Combines heuristic search with iterative deepening while reducing memory usage.
+---
 
-## Technologies & Development
-- **Python:** Implementation of search algorithms and core logic.
-- **Flask:** Backend and application integration.
-- **HTML, CSS, and JavaScript:** Frontend development.
-- **AI-assisted Vibe Coding:** Used in developing the graphical user interface (GUI).
+## 🧠 Implemented AI Search Algorithms
 
-## How to Run
+The project implements four fundamental AI search algorithms:
 
-1. Clone the repository:
+| Algorithm | Description |
+|---|---|
+| **BFS** (Breadth-First Search) | Explores the search space level by level to find the shortest path in terms of number of steps when movement costs are equal. |
+| **DFS** (Depth-First Search) | Explores one branch as deeply as possible before backtracking. |
+| **A\*** (A-Star Search) | Uses actual path cost and a heuristic function to find an efficient path toward the goal. |
+| **IDA\*** (Iterative Deepening A-Star) | Combines heuristic-guided search with iterative deepening to reduce memory consumption. |
 
-   ```bash
-   git clone <repository-url>
-   ```
+---
 
-2. Navigate to the project directory:
+## 🛠️ Technologies & Tools
 
-   ```bash
-   cd Smart-Parking-AI-Agent
-   ```
+- **Python:** Core logic and implementation of AI search algorithms.
+- **Flask:** Backend development and application integration.
+- **HTML5:** Structure of the web interface.
+- **CSS3:** Interface styling and layout.
+- **JavaScript:** Frontend interactions and dynamic grid controls.
+- **AI-Assisted Development:** Used to support the development and refinement of the graphical user interface (GUI).
 
-3. Install the required dependency:
+---
 
-   ```bash
-   pip install flask
-   ```
+## ⚙️ Installation & Setup
 
-4. Run the application:
+Follow these steps to run the project locally:
 
-   ```bash
-   python app.py
-   ```
+**1. Clone the repository**
 
-5. Open the local URL displayed in the terminal in your browser.
+```bash
+git clone <repository-url>
+```
 
-## Project Goal
-The project aims to demonstrate the application of AI search algorithms in a smart parking environment and explore the differences between various search strategies in terms of pathfinding, cost, and efficiency.
+**2. Navigate to the project directory**
+
+```bash
+cd Smart-Parking-AI-Agent
+```
+
+**3. Install the required dependencies**
+
+```bash
+pip install flask
+```
+
+**4. Run the application**
+
+```bash
+python app.py
+```
+
+**5. Open the application**
+
+Open the local URL displayed in your terminal in any web browser.
+
+---
+
+## 🎯 Project Objective
+
+The main objective of this project is to demonstrate how Artificial Intelligence search algorithms can be applied to real-world pathfinding problems.
+
+By simulating a smart parking environment, the project provides a practical comparison of different search strategies and highlights their differences in:
+
+- Pathfinding and solution quality.
+- Path cost and movement efficiency.
+- Search space exploration.
+- Time and memory performance.
 
 ---
 
